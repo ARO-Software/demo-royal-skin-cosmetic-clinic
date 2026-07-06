@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Royal Skin Cosmetic Clinic — Aesthetic Dermatology · Dubai Healthcare City</title>
+<meta name="description" content="Royal Skin Cosmetic Clinic — aesthetic dermatology and cosmetic skin treatments in Dubai Healthcare City. Facials, laser, skin rejuvenation, injectables and peels. Book your consultation." />
+<meta name="theme-color" content="#F7F2EA" />
+<meta property="og:title" content="Royal Skin Cosmetic Clinic — Dubai" />
+<meta property="og:description" content="Skincare is healthcare. Aesthetic dermatology in Dubai Healthcare City." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --porcelain:#F7F2EA;
+    --ivory:#FCF9F3;
+    --sand:#EFE7DA;
+    --espresso:#2B2620;
+    --stone:#7C7264;
+    --stone-soft:#9A9082;
+    --gold:#A9803F;
+    --gold-lite:#C7A265;
+    --gold-sheen:#E7CE9B;
+    --line:rgba(43,38,32,.14);
+    --line-gold:rgba(169,128,63,.34);
+    --shadow:0 24px 60px -32px rgba(43,38,32,.42);
+    --shadow-soft:0 14px 40px -28px rgba(43,38,32,.5);
+    --r:14px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{
+    background:var(--porcelain);
+    color:var(--espresso);
+    font-family:"Manrope",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--gold-lite);color:#fff}
+
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* subtle paper grain via radial warmth */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 50% -10%, rgba(199,162,101,.10), transparent 60%),
+      radial-gradient(90% 60% at 100% 110%, rgba(199,162,101,.07), transparent 55%);
+  }
+
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+
+  /* ---------- Type scale ---------- */
+  .eyebrow{
+    font-family:"Manrope",sans-serif;
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:inline-flex;align-items:center;gap:.7em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--line-gold)}
+
+  .display{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:500;
+    line-height:1.02;
+    letter-spacing:-.01em;
+  }
+  .serif{font-family:"Cormorant Garamond",serif}
+  .arabic{font-family:"Amiri",serif;direction:rtl}
+
+  h2.section-title{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:500;
+    font-size:clamp(2.3rem,7vw,3.7rem);
+    line-height:1.04;
+    letter-spacing:-.01em;
+  }
+  .lead{
+    font-size:clamp(1.02rem,2.6vw,1.16rem);
+    color:var(--stone);
+    max-width:56ch;
+  }
+
+  /* ---------- Seal divider ---------- */
+  .seal{
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    color:var(--gold);margin:0 auto;
+  }
+  .seal .rule{height:1px;width:min(120px,20vw);background:linear-gradient(90deg,transparent,var(--line-gold))}
+  .seal .rule.r{background:linear-gradient(270deg,transparent,var(--line-gold))}
+  .seal .dot{width:5px;height:5px;transform:rotate(45deg);background:var(--gold-lite)}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+    min-height:52px;padding:0 1.7em;border-radius:100px;
+    font-family:"Manrope",sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.01em;
+    cursor:pointer;border:1px solid transparent;
+    transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s var(--ease),color .4s var(--ease);
+    will-change:transform;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-lite) 100%);
+    color:#fff;box-shadow:0 12px 30px -14px rgba(169,128,63,.7);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 40px -16px rgba(169,128,63,.8)}
+  .btn-ghost{background:transparent;color:var(--espresso);border-color:var(--line-gold)}
+  .btn-ghost:hover{background:var(--ivory);transform:translateY(-3px);border-color:var(--gold-lite)}
+  .btn svg{width:19px;height:19px}
+  .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:20px 0;
+    transition:padding .45s var(--ease),background .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.condensed{
+    padding:11px 0;
+    background:rgba(247,242,234,.86);
+    backdrop-filter:saturate(1.4) blur(14px);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 8px 30px -24px rgba(43,38,32,.5);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:40px;height:40px;flex:none;transition:width .45s var(--ease),height .45s var(--ease)}
+  header.condensed .brand .mark{width:34px;height:34px}
+  .brand .name{line-height:1.05}
+  .brand .name b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.18rem;letter-spacing:.02em;display:block}
+  .brand .name span{font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+  .nav-links{display:none;align-items:center;gap:30px}
+  .nav-links a{font-size:.86rem;font-weight:500;color:var(--stone);position:relative;padding:4px 0;transition:color .3s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--gold);transition:width .35s var(--ease)}
+  .nav-links a:hover{color:var(--espresso)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:none}
+  @media(min-width:900px){
+    .nav-links{display:flex}
+    .nav-cta{display:inline-flex}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:132px 0 66px;overflow:hidden}
+  .hero-grid{display:grid;gap:38px}
+  .hero-crest{margin-bottom:28px}
+  .hero-crest .mark{width:64px;height:64px}
+  h1.hero-title{
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(3.3rem,15vw,6.6rem);
+    line-height:.94;letter-spacing:-.02em;
+  }
+  h1.hero-title em{font-style:italic;color:var(--gold);font-weight:500}
+  .hero-ar{font-family:"Amiri",serif;direction:rtl;color:var(--stone);font-size:clamp(1.1rem,4.6vw,1.5rem);margin-top:16px;font-weight:400}
+  .hero-sub{margin-top:22px;font-size:clamp(1rem,3vw,1.14rem);color:var(--stone);max-width:46ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+  .rating{display:inline-flex;align-items:center;gap:9px}
+  .stars{display:inline-flex;gap:2px;color:var(--gold-lite)}
+  .stars svg{width:16px;height:16px}
+  .rating b{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-weight:600;line-height:1}
+  .rating small{color:var(--stone-soft);font-size:.78rem;display:block;letter-spacing:.02em}
+  .meta-line{font-size:.82rem;color:var(--stone);letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+  .meta-line svg{width:15px;height:15px;color:var(--gold);flex:none}
+
+  .hero-figure{
+    position:relative;border-radius:var(--r);overflow:hidden;
+    box-shadow:var(--shadow);aspect-ratio:4/5;
+    border:1px solid rgba(255,255,255,.6);
+  }
+  .hero-figure img{width:100%;height:100%;object-fit:cover}
+  .hero-figure figcaption{
+    position:absolute;left:16px;bottom:16px;right:16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:rgba(252,249,243,.82);backdrop-filter:blur(8px);
+    border:1px solid var(--line-gold);border-radius:100px;
+    padding:9px 16px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--espresso);font-weight:600;
+  }
+  .hero-figure figcaption span{color:var(--gold)}
+
+  @media(min-width:860px){
+    .hero{padding:172px 0 90px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
+  }
+
+  /* ---------- Section base ---------- */
+  section{position:relative}
+  .band{padding:72px 0}
+  @media(min-width:860px){.band{padding:104px 0}}
+  .band-alt{background:linear-gradient(180deg,var(--ivory),#F4EDE1)}
+  .head{max-width:62ch;margin-bottom:44px}
+  .head .eyebrow{margin-bottom:18px}
+  .head p{margin-top:18px}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;gap:40px}
+  .about-copy p{color:var(--stone);font-size:1.02rem}
+  .about-copy p+p{margin-top:18px}
+  .pillars{display:grid;gap:2px;margin-top:34px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line)}
+  .pillar{background:var(--ivory);padding:22px 22px}
+  .pillar .n{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.5rem;font-weight:600}
+  .pillar h4{font-family:"Manrope",sans-serif;font-weight:700;font-size:1rem;margin:6px 0 5px}
+  .pillar p{font-size:.9rem;color:var(--stone);line-height:1.55}
+  .about-figure{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-soft);aspect-ratio:3/4}
+  .about-figure img{width:100%;height:100%;object-fit:cover}
+  @media(min-width:820px){
+    .about-grid{grid-template-columns:1fr 1fr;align-items:center;gap:56px}
+    .pillars{grid-template-columns:1fr 1fr}
+  }
+
+  /* ---------- Services (editorial index) ---------- */
+  .svc-list{border-top:1px solid var(--line)}
+  .svc{
+    display:grid;grid-template-columns:auto 1fr;gap:16px 22px;
+    padding:26px 4px;border-bottom:1px solid var(--line);
+    position:relative;transition:padding .5s var(--ease);
+  }
+  .svc .idx{
+    font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:var(--gold);
+    font-weight:600;padding-top:4px;font-variant-numeric:tabular-nums;
+    min-width:2.2ch;
+  }
+  .svc-main h3{
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(1.55rem,5.5vw,2.15rem);line-height:1.08;letter-spacing:-.01em;
+  }
+  .svc-main p{color:var(--stone);font-size:.96rem;margin-top:8px;max-width:60ch}
+  .svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{
+    font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    color:var(--stone);border:1px solid var(--line-gold);border-radius:100px;padding:5px 12px;
+    transition:background .35s,color .35s;
+  }
+  .svc:hover .tag{background:var(--sand)}
+  .svc::after{
+    content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;
+    background:linear-gradient(90deg,var(--gold),var(--gold-lite));transition:width .55s var(--ease);
+  }
+  .svc:hover::after{width:100%}
+  @media(min-width:760px){
+    .svc{grid-template-columns:auto minmax(260px,1fr) 1.1fr;align-items:start;gap:28px 40px;padding:32px 6px}
+    .svc-tags{margin-top:0;justify-content:flex-start;align-self:center}
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gitem{position:relative;overflow:hidden;border-radius:var(--r);box-shadow:var(--shadow-soft)}
+  .gitem img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);will-change:transform}
+  .gitem:hover img{transform:scale(1.07)}
+  .gitem::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,38,32,.22));opacity:0;transition:opacity .5s}
+  .gitem:hover::after{opacity:1}
+  .g-tall{grid-row:span 2}
+  .g-wide{grid-column:span 2}
+  @media(min-width:760px){
+    .gallery{grid-template-columns:repeat(3,1fr);grid-auto-rows:200px;gap:16px}
+    .gitem{grid-row:span 1}
+    .g-a{grid-column:span 1;grid-row:span 2}
+    .g-b{grid-column:span 1;grid-row:span 1}
+    .g-c{grid-column:span 1;grid-row:span 1}
+    .g-d{grid-column:span 1;grid-row:span 2}
+    .g-e{grid-column:span 2;grid-row:span 1}
+  }
+
+  /* ---------- Visit (hours + map) ---------- */
+  .visit-grid{display:grid;gap:34px}
+  .hours{border:1px solid var(--line);border-radius:var(--r);background:var(--ivory);padding:28px 26px;box-shadow:var(--shadow-soft)}
+  .hours h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.7rem;margin-bottom:6px}
+  .hours .sub{color:var(--stone);font-size:.9rem;margin-bottom:20px}
+  .hrow{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+  .hrow:first-of-type{border-top:none}
+  .hrow .d{font-weight:600;font-size:.95rem}
+  .hrow .t{color:var(--stone);font-size:.92rem;font-variant-numeric:tabular-nums}
+  .hrow.closed .t{color:var(--gold);font-weight:600}
+  .hrow.now{position:relative}
+  .open-chip{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:.8rem;font-weight:600;color:var(--gold);letter-spacing:.04em}
+  .open-chip .pulse{width:8px;height:8px;border-radius:50%;background:#5aa06a;box-shadow:0 0 0 0 rgba(90,160,106,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,160,106,.55)}70%{box-shadow:0 0 0 9px rgba(90,160,106,0)}100%{box-shadow:0 0 0 0 rgba(90,160,106,0)}}
+  @media(prefers-reduced-motion:reduce){.open-chip .pulse{animation:none}}
+  .addr{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:.92rem;color:var(--stone);line-height:1.55}
+  .addr b{color:var(--espresso);font-weight:600;display:block;margin-bottom:4px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .map-frame{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-soft);border:1px solid var(--line);position:relative;min-height:320px}
+  .map-frame iframe{width:100%;height:100%;min-height:320px;border:0;display:block;filter:saturate(.9)}
+  .map-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  @media(min-width:860px){
+    .visit-grid{grid-template-columns:.85fr 1.15fr;align-items:stretch}
+    .map-col{display:flex;flex-direction:column}
+  }
+
+  /* ---------- Contact / Booking ---------- */
+  .book{
+    position:relative;border-radius:20px;overflow:hidden;
+    background:linear-gradient(155deg,#332C22 0%,#211C16 100%);
+    color:#F3ECE0;padding:clamp(38px,7vw,72px) clamp(24px,5vw,64px);
+    text-align:center;box-shadow:var(--shadow);
+  }
+  .book::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(80% 60% at 50% -10%,rgba(199,162,101,.28),transparent 60%),
+      radial-gradient(60% 50% at 90% 120%,rgba(199,162,101,.16),transparent 55%);
+  }
+  .book .inner{position:relative;z-index:1}
+  .book .eyebrow{color:var(--gold-sheen)}
+  .book .eyebrow::before{background:rgba(231,206,155,.5)}
+  .book h2{
+    font-family:"Cormorant Garamond",serif;font-weight:500;
+    font-size:clamp(2.3rem,8vw,4rem);line-height:1.02;margin:16px 0 10px;letter-spacing:-.01em;
+  }
+  .book h2 em{font-style:italic;color:var(--gold-sheen)}
+  .book p{color:rgba(243,236,224,.72);max-width:48ch;margin:0 auto 30px;font-size:clamp(1rem,3vw,1.1rem)}
+  .book-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .btn-wa{background:linear-gradient(135deg,var(--gold-lite),var(--gold-sheen));color:#241f18;font-weight:700;box-shadow:0 16px 40px -16px rgba(199,162,101,.8)}
+  .btn-wa:hover{transform:translateY(-3px);box-shadow:0 24px 50px -18px rgba(199,162,101,.9)}
+  .btn-line{background:transparent;color:#F3ECE0;border-color:rgba(231,206,155,.35)}
+  .btn-line:hover{background:rgba(231,206,155,.1);transform:translateY(-3px)}
+  .book-phone{margin-top:26px;font-size:.85rem;letter-spacing:.06em;color:rgba(243,236,224,.62)}
+  .book-phone a{color:var(--gold-sheen);font-weight:600}
+
+  /* ---------- Footer ---------- */
+  footer{padding:52px 0 40px;text-align:center}
+  .foot-mark{width:52px;height:52px;margin:0 auto 18px}
+  .foot-name{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+  .foot-tag{color:var(--gold);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;margin-top:4px}
+  .foot-info{color:var(--stone);font-size:.86rem;margin-top:18px;line-height:1.7}
+  .foot-info a:hover{color:var(--espresso)}
+  .foot-credit{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font-size:.82rem;color:var(--stone-soft)}
+  .foot-credit a{color:var(--gold);font-weight:600}
+  .foot-credit a:hover{text-decoration:underline}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .gitem img,.hero-figure,.btn{transition:none!important}
+    .sheen{animation:none!important}
+    *{scroll-behavior:auto!important}
+  }
+
+  /* hero entrance */
+  .enter{opacity:0;transform:translateY(20px)}
+  .enter.go{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .enter.e1{transition-delay:.05s}.enter.e2{transition-delay:.18s}.enter.e3{transition-delay:.3s}
+  .enter.e4{transition-delay:.42s}.enter.e5{transition-delay:.54s}
+  @media(prefers-reduced-motion:reduce){.enter{opacity:1;transform:none}}
+
+  /* logo sheen */
+  .sheen{animation:sheen 5.5s ease-in-out 1.2s infinite}
+  @keyframes sheen{0%,72%,100%{opacity:.0}80%{opacity:.85}88%{opacity:0}}
+
+  .skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#fff;padding:10px 16px;border-radius:0 0 8px 0;z-index:200}
+  .skip:focus{left:0}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- ============ SVG monogram defs (reused) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldgrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C7A265"/>
+      <stop offset=".5" stop-color="#A9803F"/>
+      <stop offset="1" stop-color="#E7CE9B"/>
+    </linearGradient>
+    <symbol id="crest" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="none" stroke="url(#goldgrad)" stroke-width="1.4"/>
+      <circle cx="50" cy="50" r="42" fill="none" stroke="url(#goldgrad)" stroke-width=".6" opacity=".55"/>
+      <!-- Serif R -->
+      <path d="M33 30 h13.5 c8 0 12.5 4.4 12.5 11 0 5.4-3 9.1-8 10.4 L61 70 h-7.6 L45 52.6 h-5.2 V70 H33 Z M39.8 36 v11 h6.4 c4.4 0 6.8-2 6.8-5.6 0-3.6-2.4-5.4-6.8-5.4 Z"
+            fill="url(#goldgrad)"/>
+      <!-- feminine profile curl -->
+      <path d="M63 34 c8 3 12 10 12 18 0 12-9 20-19 20 4-4 6-9 6-15 0-8-3-14-8-19 3 -2 6 -3 9 -4 Z"
+            fill="url(#goldgrad)" opacity=".9"/>
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width=".3" opacity=".4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ Header ============ -->
+<header id="site-header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Royal Skin Cosmetic Clinic — home">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#crest"/></svg>
+      <span class="name"><b>Royal Skin</b><span>Cosmetic Clinic</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">Clinic</a>
+      <a href="#services">Treatments</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://wa.me/97142769797?text=Hello%20Royal%20Skin%20Cosmetic%20Clinic%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.05-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.62 0-3.14-.44-4.44-1.2l-.32-.19-3 .78.8-2.92-.2-.33A8.15 8.15 0 0 1 3.8 12 8.2 8.2 0 1 1 12 20.2z"/></svg>
+      Book now
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ Hero ============ -->
+<section class="hero" aria-label="Introduction">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-crest enter e1">
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#crest"/></svg>
+      </div>
+      <p class="eyebrow enter e1" style="margin-bottom:22px">Aesthetic Dermatology · Dubai Healthcare City</p>
+      <h1 class="hero-title">
+        <span class="enter e2" style="display:block">Skincare is</span>
+        <span class="enter e3" style="display:block"><em>healthcare.</em></span>
+      </h1>
+      <p class="hero-ar enter e3">العناية بالبشرة رعاية صحية</p>
+      <p class="hero-sub enter e4">Considered, doctor-led skin and cosmetic treatments in a calm, private setting — where clinical results are delivered with the quiet luxury of a Dubai landmark.</p>
+      <div class="hero-cta enter e4">
+        <a class="btn btn-primary" href="https://wa.me/97142769797?text=Hello%20Royal%20Skin%20Cosmetic%20Clinic%2C%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.05-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.62 0-3.14-.44-4.44-1.2l-.32-.19-3 .78.8-2.92-.2-.33A8.15 8.15 0 0 1 3.8 12 8.2 8.2 0 1 1 12 20.2z"/></svg>
+          Book appointment
+        </a>
+        <a class="btn btn-ghost" href="#services">Explore treatments</a>
+      </div>
+      <div class="hero-meta enter e5">
+        <span class="rating" aria-label="Rated 4.2 out of 5 on Google">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><defs><linearGradient id="hstar"><stop offset="20%" stop-color="currentColor"/><stop offset="20%" stop-color="rgba(169,128,63,.25)"/></linearGradient></defs><path fill="url(#hstar)" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+          </span>
+          <span><b>4.2</b><small>Google reviews</small></span>
+        </span>
+        <span class="meta-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Umm Hurair 2 · Dubai
+        </span>
+      </div>
+    </div>
+
+    <figure class="hero-figure enter e3" aria-hidden="false">
+      <img src="assets/photo-2.jpg" width="900" height="1125" alt="The Royal Skin reception lounge in Dubai Healthcare City — warm ivory interior with the clinic's gold R monogram, boucle seating and marble tables." fetchpriority="high" />
+      <figcaption><span>Est. Dubai</span> The Clinic · Reception</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ About ============ -->
+<section class="band band-alt" id="about" aria-labelledby="about-t">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <p class="eyebrow" style="margin-bottom:18px">The Clinic</p>
+      <h2 class="section-title" id="about-t">A quieter kind<br>of confidence.</h2>
+      <p style="margin-top:22px">Royal Skin Cosmetic Clinic was built on a simple belief you'll see the moment you walk in — that skincare is healthcare. Every treatment begins with the skin's health, then works toward the result you came for.</p>
+      <p>Set within Dubai Healthcare City, the clinic pairs medical-grade aesthetic dermatology with the calm of a private retreat: unhurried consultations, honest guidance, and treatment plans shaped around your skin rather than a menu.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="n">01</div>
+          <h4>Doctor-led care</h4>
+          <p>Assessments and plans guided by qualified aesthetic clinicians — never a one-size protocol.</p>
+        </div>
+        <div class="pillar">
+          <div class="n">02</div>
+          <h4>Medical-grade</h4>
+          <p>Certified devices and pharmaceutical-standard products, used with a light, natural touch.</p>
+        </div>
+        <div class="pillar">
+          <div class="n">03</div>
+          <h4>Private &amp; calm</h4>
+          <p>Serene treatment suites in Dubai Healthcare City, designed to feel more sanctuary than surgery.</p>
+        </div>
+        <div class="pillar">
+          <div class="n">04</div>
+          <h4>Results, honestly</h4>
+          <p>Clear expectations and aftercare, so the outcome is confidence you can keep.</p>
+        </div>
+      </div>
+    </div>
+    <figure class="about-figure reveal d2">
+      <img src="assets/photo-3.jpg" width="900" height="1200" loading="lazy" alt="A private treatment suite at Royal Skin — a reclining aesthetic bed, marble surfaces and warm gold accents." />
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Services ============ -->
+<section class="band" id="services" aria-labelledby="svc-t">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Treatments</p>
+      <h2 class="section-title" id="svc-t" style="margin-top:16px">The skin &amp; aesthetics menu</h2>
+      <p class="lead">A focused suite of aesthetic-dermatology treatments — each begins with a consultation, so what you receive is chosen for your skin, not sold from a shelf.</p>
+    </div>
+
+    <div class="svc-list">
+      <article class="svc reveal">
+        <div class="idx">01</div>
+        <div class="svc-main">
+          <h3>Signature Facials</h3>
+          <p>Deep-cleansing, hydrating and brightening facials tailored to your skin type, finished for an immediate, healthy glow.</p>
+        </div>
+        <div class="svc-tags"><span class="tag">HydraGlow</span><span class="tag">Brightening</span><span class="tag">Deep Cleanse</span></div>
+      </article>
+
+      <article class="svc reveal">
+        <div class="idx">02</div>
+        <div class="svc-main">
+          <h3>Laser &amp; Light</h3>
+          <p>Advanced laser and IPL for hair reduction, pigmentation, redness and tone — comfortable sessions, visible clarity.</p>
+        </div>
+        <div class="svc-tags"><span class="tag">Laser Hair</span><span class="tag">Pigmentation</span><span class="tag">IPL</span></div>
+      </article>
+
+      <article class="svc reveal">
+        <div class="idx">03</div>
+        <div class="svc-main">
+          <h3>Skin Rejuvenation</h3>
+          <p>Microneedling, mesotherapy and skin-boosters to restore texture, firmness and that lit-from-within radiance.</p>
+        </div>
+        <div class="svc-tags"><span class="tag">Microneedling</span><span class="tag">Mesotherapy</span><span class="tag">Boosters</span></div>
+      </article>
+
+      <article class="svc reveal">
+        <div class="idx">04</div>
+        <div class="svc-main">
+          <h3>Injectables &amp; Fillers</h3>
+          <p>Anti-wrinkle treatments and dermal fillers placed with a light, natural hand — refreshed, never overdone.</p>
+        </div>
+        <div class="svc-tags"><span class="tag">Anti-Wrinkle</span><span class="tag">Dermal Filler</span><span class="tag">Profhilo</span></div>
+      </article>
+
+      <article class="svc reveal">
+        <div class="idx">05</div>
+        <div class="svc-main">
+          <h3>Chemical Peels</h3>
+          <p>Medical-grade peels for acne, dullness and uneven tone — resurfacing skin to a smoother, clearer finish.</p>
+        </div>
+        <div class="svc-tags"><span class="tag">Acne</span><span class="tag">Resurfacing</span><span class="tag">Even Tone</span></div>
+      </article>
+
+      <article class="svc reveal">
+        <div class="idx">06</div>
+        <div class="svc-main">
+          <h3>Medical Skin Consultation</h3>
+          <p>A full skin assessment with a tailored plan and home-care routine — the honest starting point for every result.</p>
+        </div>
+        <div class="svc-tags"><span class="tag">Assessment</span><span class="tag">Skin Plan</span><span class="tag">Aftercare</span></div>
+      </article>
+    </div>
+
+    <div style="margin-top:40px" class="reveal">
+      <a class="btn btn-primary" href="https://wa.me/97142769797?text=Hello%20Royal%20Skin%20Cosmetic%20Clinic%2C%20I%27d%20like%20to%20ask%20about%20a%20treatment%20and%20book%20a%20consultation." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.05-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.62 0-3.14-.44-4.44-1.2l-.32-.19-3 .78.8-2.92-.2-.33A8.15 8.15 0 0 1 3.8 12 8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Ask about a treatment
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Seal divider ============ -->
+<div class="wrap" aria-hidden="true"><div class="seal reveal"><span class="rule"></span><span class="dot"></span><svg class="mark" style="width:26px;height:26px" viewBox="0 0 100 100"><use href="#crest"/></svg><span class="dot"></span><span class="rule r"></span></div></div>
+
+<!-- ============ Gallery ============ -->
+<section class="band" id="gallery" aria-labelledby="gal-t">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Inside Royal Skin</p>
+      <h2 class="section-title" id="gal-t" style="margin-top:16px">A space designed to reassure.</h2>
+    </div>
+    <div class="gallery">
+      <a class="gitem g-a reveal" href="assets/photo-1.jpg" target="_blank" rel="noopener" aria-label="Reception desk with the illuminated gold R monogram">
+        <img src="assets/photo-1.jpg" width="900" height="1200" loading="lazy" alt="The Royal Skin reception desk featuring the illuminated gold R monogram and pendant lighting." />
+      </a>
+      <a class="gitem g-b reveal d1" href="assets/photo-4.jpg" target="_blank" rel="noopener" aria-label="Waiting lounge with the 'skincare is healthcare' neon sign">
+        <img src="assets/photo-4.jpg" width="900" height="675" loading="lazy" alt="Waiting lounge with a boucle sofa beneath the clinic's neon 'skincare is healthcare' sign." />
+      </a>
+      <a class="gitem g-c reveal d2" href="assets/photo-3.jpg" target="_blank" rel="noopener" aria-label="Private treatment suite">
+        <img src="assets/photo-3.jpg" width="900" height="675" loading="lazy" alt="A calm private treatment suite with marble finishes and gold detailing." />
+      </a>
+      <a class="gitem g-d reveal d1" href="assets/photo-5.jpg" target="_blank" rel="noopener" aria-label="Gold-framed gallery wall">
+        <img src="assets/photo-5.jpg" width="900" height="1200" loading="lazy" alt="A hallway gallery wall of gold-framed photographs celebrating the clinic's guests and milestones." />
+      </a>
+      <a class="gitem g-e reveal d2" href="assets/photo-2.jpg" target="_blank" rel="noopener" aria-label="Reception lounge">
+        <img src="assets/photo-2.jpg" width="1200" height="600" loading="lazy" alt="The reception lounge with round mirror, marble coffee tables and the gold monogram desk." />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Visit (hours + map) ============ -->
+<section class="band band-alt" id="visit" aria-labelledby="visit-t">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Visit Us</p>
+      <h2 class="section-title" id="visit-t" style="margin-top:16px">Find us in Healthcare City</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="hours reveal">
+        <h3>Opening hours</h3>
+        <p class="sub">Walk-ins welcome — appointments recommended.</p>
+        <div class="hrow"><span class="d">Monday</span><span class="t">12:00 – 8:00 PM</span></div>
+        <div class="hrow"><span class="d">Tuesday</span><span class="t">12:00 – 8:00 PM</span></div>
+        <div class="hrow"><span class="d">Wednesday</span><span class="t">12:00 – 8:00 PM</span></div>
+        <div class="hrow"><span class="d">Thursday</span><span class="t">12:00 – 8:00 PM</span></div>
+        <div class="hrow"><span class="d">Friday</span><span class="t">12:00 – 8:00 PM</span></div>
+        <div class="hrow"><span class="d">Saturday</span><span class="t">12:00 – 8:00 PM</span></div>
+        <div class="hrow closed"><span class="d">Sunday</span><span class="t">Closed</span></div>
+        <div class="open-chip"><span class="pulse"></span>Open Monday to Saturday</div>
+        <div class="addr">
+          <b>Address</b>
+          Al&nbsp;-&nbsp;D91, Riyadh St, Umm Hurair Second,<br>Dubai Healthcare City, Dubai, UAE
+        </div>
+      </div>
+
+      <div class="map-col reveal d2">
+        <div class="map-frame">
+          <iframe
+            src="https://maps.google.com/maps?q=25.232854099999997,55.326179499999995&z=17&hl=en&output=embed"
+            title="Map to Royal Skin Cosmetic Clinic, Dubai Healthcare City"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="map-actions">
+          <a class="btn btn-primary" href="https://maps.google.com/?cid=4311303782838363007&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Get directions
+          </a>
+          <a class="btn btn-ghost" href="tel:+97142769797">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            +971 4 276 9797
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Booking / Contact ============ -->
+<section class="band" id="contact" aria-labelledby="book-t">
+  <div class="wrap">
+    <div class="book reveal">
+      <div class="inner">
+        <p class="eyebrow">Book Your Consultation</p>
+        <h2 id="book-t">Your best skin<br><em>starts with hello.</em></h2>
+        <p>Message us on WhatsApp and our team will help you choose the right treatment and find a time that suits you — usually within the hour.</p>
+        <div class="book-cta">
+          <a class="btn btn-wa" href="https://wa.me/97142769797?text=Hello%20Royal%20Skin%20Cosmetic%20Clinic%2C%20I%27d%20like%20to%20book%20a%20consultation.%20Could%20you%20share%20availability%3F" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.38 5.07L2 22l5.05-1.32A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.2c-1.62 0-3.14-.44-4.44-1.2l-.32-.19-3 .78.8-2.92-.2-.33A8.15 8.15 0 0 1 3.8 12 8.2 8.2 0 1 1 12 20.2z"/></svg>
+            Book on WhatsApp
+          </a>
+          <a class="btn btn-line" href="tel:+97142769797">Call the clinic</a>
+        </div>
+        <p class="book-phone">Or call us directly — <a href="tel:+97142769797">+971 4 276 9797</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <div class="wrap">
+    <svg class="foot-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#crest"/></svg>
+    <div class="foot-name">Royal Skin Cosmetic Clinic</div>
+    <div class="foot-tag">Skincare is Healthcare · Dubai</div>
+    <div class="foot-info">
+      Al&nbsp;-&nbsp;D91, Riyadh St, Umm Hurair Second · Dubai Healthcare City, UAE<br>
+      <a href="tel:+97142769797">+971 4 276 9797</a> · Mon–Sat 12:00–8:00&nbsp;PM · Sun Closed
+    </div>
+    <div class="foot-credit">
+      Demo by <a href="https://www.aro.solutions" target="_blank" rel="noopener">ARO Solutions</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hero entrance */
+  window.requestAnimationFrame(function(){
+    document.querySelectorAll('.enter').forEach(function(el){ el.classList.add('go'); });
+  });
+
+  /* Scroll reveal */
+  var reveals = document.querySelectorAll('.reveal');
+  if (rm || !('IntersectionObserver' in window)) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Condensing sticky header */
+  var header = document.getElementById('site-header');
+  var onScroll = function(){
+    if (window.scrollY > 24) header.classList.add('condensed');
+    else header.classList.remove('condensed');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+</body>
+</html>
